@@ -31,11 +31,18 @@ public class EventSearchRepository {
 
 	public SearchResult search(String searchTerm, String location, LocalDate date, int page, int size) {
 		BoolQuery.Builder boolQuery = new BoolQuery.Builder();
+
+		// used StringUtils rather then string , coz it will handle nullpointer
+		// exception
+		// .hasText and all are the methods of StringUtils class
 		if (StringUtils.hasText(searchTerm)) {
+
+			// multiMatch query is used to search several field in one text
 			boolQuery.must(Query.of(query -> query.multiMatch(multiMatch -> multiMatch
 					.query(searchTerm)
 					.fields("name^3", "description", "venue")
-					.fuzziness("AUTO"))));
+					.fuzziness("AUTO")))); // this will help to find the similar words in the search term, if user type
+											// wrong word then it will find the similar word and return the result
 		} else {
 			boolQuery.must(Query.of(query -> query.matchAll(matchAll -> matchAll)));
 		}

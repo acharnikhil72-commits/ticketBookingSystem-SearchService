@@ -34,17 +34,17 @@ public class EventIndexInitializer implements ApplicationRunner {
 			if (!indexOperations.exists()) {
 				indexOperations.create(indexSettings(), indexMapping());
 			}
-		}
-		catch (DataAccessException | RestClientException | ElasticsearchException exception) {
-			LOGGER.warn("Could not ensure the events index exists; requests will return 503 until Elasticsearch is available",
+		} catch (DataAccessException | RestClientException | ElasticsearchException exception) {
+			LOGGER.warn(
+					"Could not ensure the events index exists; requests will return 503 until Elasticsearch is available",
 					exception);
 		}
 	}
 
 	private Map<String, Object> indexSettings() {
 		return Map.of(
-				"number_of_shards", 1,
-				"number_of_replicas", 0,
+				"number_of_shards", 1, // number of shards for the indeex
+				"number_of_replicas", 1, // number of replicas for the index
 				"analysis", Map.of(
 						"normalizer", Map.of(
 								"lowercase_normalizer", Map.of(

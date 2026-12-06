@@ -28,7 +28,7 @@ public class SearchController {
 
 	@GetMapping
 	public SearchResponse search(
-			@RequestParam(required = false) String q,
+			@RequestParam(required = false) String q, // request= false says the q is optional from the request
 			@RequestParam(required = false) String location,
 			@RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
 			@RequestParam(defaultValue = "0") @Min(0) int page,

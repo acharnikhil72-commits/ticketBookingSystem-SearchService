@@ -6,10 +6,17 @@ import org.springframework.data.elasticsearch.annotations.Document;
 import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
 @Document(indexName = "events", createIndex = false)
 public class EventDocument {
 
-	@Field(type = FieldType.Keyword)
+	@Field(type = FieldType.Keyword) // field is basically like a column in sql or cql
 	private String id;
 
 	@Field(type = FieldType.Text)
@@ -44,31 +51,4 @@ public class EventDocument {
 		this.artistId = artistId;
 	}
 
-	public String getId() {
-		return id;
-	}
-
-	public String getName() {
-		return name;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public String getVenue() {
-		return venue;
-	}
-
-	public String getLocation() {
-		return location;
-	}
-
-	public LocalDate getEventDate() {
-		return eventDate;
-	}
-
-	public String getArtistId() {
-		return artistId;
-	}
 }
