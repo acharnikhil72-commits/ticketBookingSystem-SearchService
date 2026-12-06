@@ -1,9 +1,14 @@
 package com.SearchService.FiguringOut.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import java.util.List;
 
-@Data
-@AllArgsConstructor
-public record BulkIndexResponse(int indexedCount) {
+public record BulkIndexResponse(int indexedCount, List<IndexedEvent> events) {
+
+    public record IndexedEvent(
+
+            String name,
+            String description,
+            String venue,
+            String location) {
+    }
 }
