@@ -37,18 +37,4 @@ public class EventDocument {
 	@Field(type = FieldType.Keyword)
 	private String artistId;
 
-	public EventDocument() {
-	}
-
-	public EventDocument(String id, String name, String description, String venue, String location, LocalDate eventDate,
-			String artistId) {
-		this.id = id;
-		this.name = name;
-		this.description = description;
-		this.venue = venue;
-		this.location = location;
-		this.eventDate = eventDate;
-		this.artistId = artistId;
-	}
-
 }

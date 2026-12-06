@@ -30,8 +30,7 @@ public class EventSearchService {
 			EventSearchRepository.SearchResult result = repository.search(searchTerm, location, date, page, size);
 			long totalPages = result.totalHits() == 0 ? 0 : 1 + (result.totalHits() - 1) / size;
 			return new SearchResponse(result.eventIds(), page, size, result.totalHits(), totalPages);
-		}
-		catch (DataAccessException | RestClientException exception) {
+		} catch (DataAccessException | RestClientException exception) {
 			throw new ElasticsearchUnavailableException(exception);
 		}
 	}
@@ -39,8 +38,7 @@ public class EventSearchService {
 	public EventDocument index(String id, EventRequest request) {
 		try {
 			return repository.index(toDocument(id, request));
-		}
-		catch (DataAccessException | RestClientException exception) {
+		} catch (DataAccessException | RestClientException exception) {
 			throw new ElasticsearchUnavailableException(exception);
 		}
 	}
@@ -54,10 +52,14 @@ public class EventSearchService {
 					.map(event -> toDocument(event.id(), new EventRequest(event.name(), event.description(),
 							event.venue(), event.location(), event.eventDate(), event.artistId())))
 					.toList();
+
 			repository.indexAll(documents);
-			return new BulkIndexResponse(documents.size());
-		}
-		catch (DataAccessException | RestClientException exception) {
+			List<BulkIndexResponse.IndexedEvent> indexed = documents.stream()
+					.map(d -> new BulkIndexResponse.IndexedEvent(
+							d.getId(), d.getName(), d.getDescription(), d.getVenue(), d.getLocation()))
+					.toList();
+			return new BulkIndexResponse(documents.size(), indexed);
+		} catch (DataAccessException | RestClientException exception) {
 			throw new ElasticsearchUnavailableException(exception);
 		}
 	}
@@ -65,8 +67,7 @@ public class EventSearchService {
 	public void delete(String id) {
 		try {
 			repository.delete(id);
-		}
-		catch (DataAccessException | RestClientException exception) {
+		} catch (DataAccessException | RestClientException exception) {
 			throw new ElasticsearchUnavailableException(exception);
 		}
 	}
