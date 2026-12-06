@@ -56,7 +56,7 @@ public class EventSearchService {
 			repository.indexAll(documents);
 			List<BulkIndexResponse.IndexedEvent> indexed = documents.stream()
 					.map(d -> new BulkIndexResponse.IndexedEvent(
-							d.getId(), d.getName(), d.getDescription(), d.getVenue(), d.getLocation()))
+							d.getName(), d.getDescription(), d.getVenue(), d.getLocation()))
 					.toList();
 			return new BulkIndexResponse(documents.size(), indexed);
 		} catch (DataAccessException | RestClientException exception) {
