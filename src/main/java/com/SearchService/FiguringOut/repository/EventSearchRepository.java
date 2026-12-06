@@ -29,6 +29,18 @@ public class EventSearchRepository {
 		this.operations = operations;
 	}
 
+	public List<EventDocument> findAll(int page, int size) {
+		NativeQuery query = NativeQuery.builder()
+				.withQuery(Query.of(q -> q.matchAll(m -> m)))
+				.withSort(List.of(
+						SortOptions.of(s -> s.field(f -> f.field("eventDate").order(SortOrder.Asc))),
+						SortOptions.of(s -> s.field(f -> f.field("id").order(SortOrder.Asc)))))
+				.withPageable(PageRequest.of(page, size))
+				.build();
+		SearchHits<EventDocument> hits = operations.search(query, EventDocument.class);
+		return hits.getSearchHits().stream().map(hit -> hit.getContent()).toList();
+	}
+
 	public SearchResult search(String searchTerm, String location, LocalDate date, int page, int size) {
 		BoolQuery.Builder boolQuery = new BoolQuery.Builder();
 

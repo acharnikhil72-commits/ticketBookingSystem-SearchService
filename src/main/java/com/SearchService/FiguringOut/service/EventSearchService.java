@@ -35,6 +35,14 @@ public class EventSearchService {
 		}
 	}
 
+	public List<EventDocument> getAll(int page, int size) {
+		try {
+			return repository.findAll(page, size);
+		} catch (DataAccessException | RestClientException exception) {
+			throw new ElasticsearchUnavailableException(exception);
+		}
+	}
+
 	public EventDocument index(String id, EventRequest request) {
 		try {
 			return repository.index(toDocument(id, request));
@@ -76,4 +84,5 @@ public class EventSearchService {
 		return new EventDocument(id, request.name(), request.description(), request.venue(),
 				request.location(), request.eventDate(), request.artistId());
 	}
+
 }
