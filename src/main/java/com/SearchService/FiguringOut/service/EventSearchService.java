@@ -1,8 +1,10 @@
 package com.SearchService.FiguringOut.service;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -15,6 +17,8 @@ import com.SearchService.FiguringOut.dto.SearchResponse;
 import com.SearchService.FiguringOut.exception.ElasticsearchUnavailableException;
 import com.SearchService.FiguringOut.model.EventDocument;
 import com.SearchService.FiguringOut.repository.EventSearchRepository;
+
+import co.elastic.clients.elasticsearch.ElasticsearchClient;
 
 @Service
 public class EventSearchService {
@@ -83,6 +87,19 @@ public class EventSearchService {
 	private EventDocument toDocument(String id, EventRequest request) {
 		return new EventDocument(id, request.name(), request.description(), request.venue(),
 				request.location(), request.eventDate(), request.artistId());
+	}
+
+	// adding the CDC (as consumer from kafka)
+	@Autowired
+	private ElasticsearchClient client;
+
+	public void updateCustomer(Customer customer)
+			throws IOException {
+
+		client.index(i -> i
+				.index("customers")
+				.id(customer.getCustomerId())
+				.document(customer));
 	}
 
 }
